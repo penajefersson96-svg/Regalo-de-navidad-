@@ -1,0 +1,133 @@
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #111; font-family: "Trebuchet MS", system-ui, sans-serif; }
+
+/* ===== ESCENARIO FIJO MIENTRAS SE HACE SCROLL ===== */
+#historia { position: relative; }
+#pantalla {
+  position: sticky; top: 0;
+  height: 100vh; height: 100dvh;
+  overflow: hidden; background: #000;
+}
+/* Lienzo lógico de 360x640; app.js lo escala a cada teléfono */
+#mundo {
+  position: absolute; left: 50%; top: 50%;
+  width: 360px; height: 640px;
+  margin: -320px 0 0 -180px;
+}
+.escena { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.fondo { position: absolute; inset: 0; width: 360px; height: 640px; overflow: visible; }
+
+/* ===== ACTORES ===== */
+.actor { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform, opacity; opacity: 0; }
+.actor svg { display: block; width: 100%; height: 100%; }
+.a-grande  { width: 150px; height: 210px; }
+.a-heroe   { width: 100px; height: 140px; }
+.a-chico   { width: 60px;  height: 65px; }
+.a-casa    { width: 180px; height: 191px; }
+.a-casa.grande { width: 230px; height: 244px; }
+.a-pino    { width: 100px; height: 162px; }
+.a-arbol   { width: 170px; height: 267px; }
+.a-regalos { width: 150px; height: 70px; }
+.a-sobre   { width: 60px;  height: 42px; }
+.a-sobre.mini { width: 36px; height: 25px; }
+.a-candado { width: 40px;  height: 48px; }
+
+.mesa { position: absolute; left: 50px; top: 400px; width: 260px; height: 26px; background: #7a4a30; border-radius: 8px; }
+.mesa::before, .mesa::after { content: ""; position: absolute; top: 24px; width: 16px; height: 75px; background: #66391f; }
+.mesa::before { left: 24px; }
+.mesa::after  { right: 24px; }
+
+.a-papel { width: 80px; height: 70px; padding: 10px; background: #fff; border-radius: 4px; box-shadow: 0 4px 10px #0003; }
+.a-papel i { display: block; height: 4px; margin-bottom: 9px; background: #b8a6d9; border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+
+.globo, .letrero { width: 190px; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; }
+.globo { padding: 8px 12px; background: #fff; color: #33264a; border-radius: 22px; box-shadow: 0 5px 14px #0003; }
+.globo::after { content: ""; position: absolute; bottom: -8px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.letrero { width: 140px; background: #a9744c; color: #fff; border: 4px solid #7a4e30; border-radius: 8px; }
+
+.trineo { width: 150px; height: 18px; background: #c0473a; border-radius: 4px 20px 20px 4px; border-bottom: 5px solid #6e231d; }
+.corazon { width: 40px; height: 40px; font-size: 38px; color: #ff6f91; text-align: center; }
+
+/* ===== MODO NEGRO ===== */
+.negro { inset: -600px; background: #000; display: flex; align-items: center; justify-content: center; }
+.negro p { width: 280px; color: #fff; font: italic 22px/1.5 Georgia, serif; text-align: center; }
+
+/* ===== CARTA ABIERTA ===== */
+#carta {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: #140c1fcc;
+  opacity: 0; visibility: hidden;
+}
+#carta article {
+  width: 100%; max-width: 340px; max-height: 85%; overflow: auto;
+  padding: 26px 24px; border-radius: 10px;
+  background: #fff8e9; color: #4a3426;
+  border: 2px solid #d9bd8b; box-shadow: 0 20px 50px #0008;
+  font: 17px/1.55 Georgia, serif;
+}
+#carta p { margin-top: 12px; }
+#carta .firma { text-align: right; font-style: italic; }
+
+button { font: bold 14px system-ui, sans-serif; border: 0; border-radius: 30px; cursor: pointer; }
+#cerrar { display: block; margin: 18px auto 0; padding: 12px 24px; background: #d9475f; color: #fff; }
+
+/* ===== FINAL ===== */
+#fin { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 24px; background: #120a14; opacity: 0; visibility: hidden; }
+#fin > div { width: 100%; max-width: 300px; aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #7d2436; border: 8px double #e9c46a; border-radius: 6px 18px 18px 6px; box-shadow: inset 14px 0 0 #5c1827; color: #f7dc99; font-family: Georgia, serif; }
+#fin span { font-size: 80px; font-style: italic; }
+#fin small { font-size: 16px; }
+
+/* ===== INTERFAZ ===== */
+.progreso { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 5px; background: #0003; }
+#barra { height: 100%; background: linear-gradient(90deg, #ff6f91, #ffd45c); transform-origin: left; transform: scaleX(0); }
+#saltar { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top)); right: 12px; padding: 9px 16px; background: #fffd; color: #33264a; box-shadow: 0 3px 10px #0004; }
+#narrador { position: absolute; z-index: 4; left: 16px; right: 16px; bottom: calc(58px + env(safe-area-inset-bottom)); padding: 12px 16px; background: #000a; color: #fff; border-radius: 14px; text-align: center; font-size: 15px; line-height: 1.4; }
+#pista { position: absolute; z-index: 4; bottom: calc(8px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: #fff; font-size: 12px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+#pista b { display: block; font-size: 20px; line-height: 20px; animation: flotar 1.2s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-6px); } }
+
+/* ===== ACABADO PROFESIONAL ===== */
+/* Los personajes "respiran" aunque no hagas scroll */
+.a-heroe svg, .a-chico svg, .a-grande svg { overflow: visible; transform-origin: 50% 100%; animation: respirar 2.6s ease-in-out infinite; }
+.a-chico svg { animation-duration: 1.9s; }
+@keyframes respirar { 50% { transform: scale(1.015, .98); } }
+.actor svg { overflow: visible; }
+
+/* Sombra en el piso */
+#e2 .a-heroe::before, #e2 .a-chico::before, #e3 .a-heroe::before, #e4 .a-heroe::before, #e4 .a-chico::before,
+#e5 .a-heroe::before, #e9 .a-heroe::before {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -6px; height: 14px;
+  background: radial-gradient(closest-side, #0006, #0000);
+}
+/* El disfraz va encima del búho y no repite sombra ni respiración distinta */
+
+/* Nieve cayendo */
+.nevada { position: absolute; inset: -200px 0 0; pointer-events: none; opacity: .85;
+  background-image: radial-gradient(circle, #fff 2.5px, #fff0 3.5px), radial-gradient(circle, #fff 1.5px, #fff0 2.5px);
+  background-size: 90px 100px, 60px 50px; background-position: 0 0, 25px 20px;
+  animation: nevar 7s linear infinite; }
+@keyframes nevar { to { background-position: 90px 200px, -35px 120px; } }
+
+.globo { border: 2px solid #f0b8c4; font-size: 15px; }
+#narrador { background: #fffaf0f2; color: #4a2b33; border: 2px solid #e9b9a6; box-shadow: 0 6px 18px #0004; font-family: Georgia, serif; }
+.letrero { box-shadow: inset 0 0 0 2px #c99467, 0 5px 8px #0004; }
+.mesa { background: linear-gradient(#b8774c, #7a4527); box-shadow: 0 5px 10px #0004; }
+.corazon { text-shadow: 0 0 12px #ffb3c4; }
+
+/* Carta de amor */
+#carta { background: radial-gradient(circle, #6b2442ee, #1c0b18f2); }
+#carta article { position: relative; font-size: 16px; max-height: 88%; background: linear-gradient(#fffdf7, #fbeed7); outline: 1px dashed #d9a3a3; outline-offset: -10px; padding: 30px 26px 24px; }
+#carta h2 { color: #a82f4d; text-align: center; font-style: italic; }
+.sello { width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; background: radial-gradient(circle at 35% 30%, #ff7d92, #a8243f); box-shadow: 0 3px 8px #0005; }
+
+/* ===== ESTILO COMIQUITA Y CENA ===== */
+.a-mesa { width: 360px; height: 150px; }
+#e11 .a-heroe svg { animation-duration: 1.4s; }
+[data-id="bruno11"] svg { animation-delay: -.5s; }
+[data-id="ramiro11"] svg { animation-delay: -.9s; }
+.globo { border: 3px solid #2e1722; box-shadow: 4px 5px 0 #2e172255; font-family: "Comic Sans MS", "Comic Neue", "Trebuchet MS", cursive; }
+.globo::after { border-top-color: #2e1722; bottom: -11px; }
+#narrador { border: 3px solid #2e1722; box-shadow: 4px 5px 0 #0004; font-family: "Comic Sans MS", "Comic Neue", "Trebuchet MS", cursive; }
+.letrero { border: 3px solid #2e1722; }
